@@ -29,8 +29,9 @@ jobs:
       - name: Apply manifests
         run: |
           cd k8s
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"  # GHCR rejects upper-case names
           kustomize edit set image \
-            ghcr.io/OWNER/ops-bot=ghcr.io/${{ github.repository_owner }}/ops-bot:${{ inputs.tag }}
+            ghcr.io/OWNER/ops-bot=ghcr.io/${OWNER}/ops-bot:${{ inputs.tag }}
           kubectl apply -k .
           kubectl -n ops-bot rollout status deployment/ops-bot --timeout=120s
       - name: Notify Telegram
